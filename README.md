@@ -7,16 +7,17 @@
 One line of text: a toddler negotiating one more story,
 written to `/output/entry.txt` (max 120 characters).
 
-## Entry (v1)
+## Entry (v2)
 
-> At Grandma's I get two stories, and she's your mommy, so if you only do one, you're in trouble with your mommy.
+> I counted the 14 freckles on your arm two times and I'm still wide awake, so your arm has to read me one more story.
 
-111 characters, one line, UTF-8. The angle is Grandma's house
-rules enforced through the toddler's own chain of command: a
-concrete number (two stories), the repeated "your mommy" rhythm
-of a real small child, and the twist in the final clause (the
-parent is the one in trouble). No pea trades, no broccoli
-bargains, no teddy loopholes — the vehicles the field saturates.
+116 characters, one line, UTF-8. Angle-switch after Round 1:
+the field saturates final-offer/deal framing, pea and broccoli
+trades, teddy loopholes, and sleepy body parts, so v2 takes a
+grounded vehicle no title in the field used — counting the
+freckles on the parent's arm at bedtime. Concrete number (14,
+counted two times), a real toddler's rhythm and logic, and the
+twist in the final clause: the arm itself has to read the story.
 
 ## Run
 
