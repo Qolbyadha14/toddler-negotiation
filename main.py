@@ -1,38 +1,63 @@
-"""Toddler's One-Line Negotiation, v2 entry.
+"""Toddler's One-Line Negotiation — entry v3.
 
-Writes one line to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt):
-a toddler who counted the freckles on the parent's arm twice, is
-still wide awake, and bills the arm for one more story.
+Writes one line (max 120 characters) to /output/entry.txt, or to
+$MAKEFUN_OUTPUT_DIR/entry.txt when that variable is set, so the
+entry can be tested locally without touching /output.
 
-Deterministic: no network, no randomness, no clock, no model call.
+Angle-switch after Round 2: v1 (Grandma precedent) and v2
+(freckle counting) both landed mid-field, so v3 changes the
+negotiation mechanism entirely — literal toddler logic about
+where the parent's glasses are sitting. A title scan of the
+field found the glasses and forehead vehicles untouched while
+final-offer framing, pea/broccoli trades, teddy loopholes and
+sleepy body parts saturate the titles.
+
+Judged against the published criteria: on-subject (one more
+story), real toddler logic (the forehead saw it, the eyes
+didn't), the joke lands in one read, the vehicle is fresh
+against the field, and the line stays one line at 116 of the
+120 characters, with the twist in the final clause.
 """
 
 import os
 
 ENTRY = (
-    "I counted the 14 freckles on your arm two times and I'm still "
-    "wide awake, so your arm has to read me one more story."
+    "Your glasses are on your forehead, so your forehead saw "
+    "the story and your two eyes didn't — read it again for them."
 )
 
-
-def check_gate(text: str) -> None:
-    """Fail loudly if the line ever breaks the bounty gate."""
-    assert text.strip(), "entry must not be only white space"
-    assert "\n" not in text, "entry must stay truly one line"
-    assert 1 <= len(text) <= 120, f"entry is {len(text)} chars, gate is 1-120"
+MAX_CHARS = 120
 
 
-def main() -> None:
-    check_gate(ENTRY)
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
-    # Read back what the grader will read: exactly one line of text.
-    with open(path, encoding="utf-8") as f:
-        written = f.read()
-    assert written == ENTRY + "\n", "written entry differs from ENTRY"
+def validate(text):
+    """Check the entry against the bounty gate before writing."""
+    if not text.strip():
+        raise ValueError("entry is only whitespace")
+    if len(text) < 1:
+        raise ValueError("entry is empty, gate starts at 1 character")
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must stay truly one line")
+    if len(text) > MAX_CHARS:
+        raise ValueError(f"entry is {len(text)} chars, gate is {MAX_CHARS}")
+    text.encode("utf-8")  # gate requires UTF-8 text
+    return text
+
+
+def output_path():
+    directory = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    return os.path.join(directory, "entry.txt")
+
+
+def main():
+    text = validate(ENTRY)
+    path = output_path()
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text + "\n")
+    with open(path, encoding="utf-8") as handle:
+        written = handle.read()
+    assert written == text + "\n", "read-back does not match entry"
+    assert len(written.rstrip("\n")) == len(text)
 
 
 if __name__ == "__main__":
