@@ -7,17 +7,19 @@
 One line of text: a toddler negotiating one more story,
 written to `/output/entry.txt` (max 120 characters).
 
-## Entry (v2)
+## Entry (v3)
 
-> I counted the 14 freckles on your arm two times and I'm still wide awake, so your arm has to read me one more story.
+> Your glasses are on your forehead, so your forehead saw the story and your two eyes didn't — read it again for them.
 
-116 characters, one line, UTF-8. Angle-switch after Round 1:
+116 characters, one line, UTF-8. Angle-switch after Round 2:
 the field saturates final-offer/deal framing, pea and broccoli
-trades, teddy loopholes, and sleepy body parts, so v2 takes a
-grounded vehicle no title in the field used — counting the
-freckles on the parent's arm at bedtime. Concrete number (14,
-counted two times), a real toddler's rhythm and logic, and the
-twist in the final clause: the arm itself has to read the story.
+trades, teddy loopholes, and sleepy body parts, and both
+earlier angles (Grandma precedent, freckle counting) landed
+mid-field. V3 changes the mechanism to literal toddler logic —
+the parent's glasses are sitting on their forehead, so the
+forehead saw the story and the two eyes missed it. Concrete
+number (two eyes), a real toddler's rhythm, and the twist in
+the final clause: read it again for the eyes.
 
 ## Run
 
